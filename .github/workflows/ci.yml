@@ -79,6 +79,11 @@ jobs:
 
   deny:
     uses: tempoxyz/ci/.github/workflows/deny.yml@6386cdba8a94ce18502abc5cb317011e58b4ec5f # main
+    # The called workflow asks for an OIDC token; a called workflow cannot
+    # hold more than its caller grants.
+    permissions:
+      contents: read
+      id-token: write
 
   fmt:
     runs-on: ubuntu-latest
